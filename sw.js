@@ -1,4 +1,4 @@
-const C='igmind-v34',F=['./','index.html','css/style.css?v=34','js/01-core.js?v=34','js/02-canvas.js?v=34','js/03-layout.js?v=34','js/04-tools.js?v=34','js/05-views.js?v=34','js/06-reports.js?v=34','js/07-app.js?v=34','js/08-formats.js?v=34','js/09-extensions.js?v=34'];
+const C='igmind-v35',F=['./','index.html','css/style.css?v=35','js/01-core.js?v=35','js/02-canvas.js?v=35','js/03-layout.js?v=35','js/04-tools.js?v=35','js/05-views.js?v=35','js/06-reports.js?v=35','js/07-app.js?v=35','js/08-formats.js?v=35','js/09-extensions.js?v=35'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

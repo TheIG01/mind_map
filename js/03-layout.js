@@ -11,7 +11,7 @@ let c=b+(t-(KK[id].length?KK[id].reduce((s,k)=>s+MS[k]+GY,-GY):0))/2;const na=a+
 let off=0;roots.forEach(r=>{m(r.id);put(r.id,0,off);off+=MS[r.id]+GY*3});{const SA=down?'b':mode==='left'?'l':'r',SB=down?'t':mode==='left'?'r':'l';P.edges.forEach(e=>{if(only&&!(only.has(e.a)&&only.has(e.b)))return;if((KK[e.a]||[]).includes(e.b)){e.sa=SA;e.sb=SB}else{delete e.sa;delete e.sb}})}if(only){let mx=1e9,my=1e9;only.forEach(id=>{mx=Math.min(mx,P.items[id].x);my=Math.min(my,P.items[id].y)});only.forEach(id=>{P.items[id].x+=bx-mx;P.items[id].y+=by-my})}if(only)only.forEach(id=>delete F[id]);fit();glide(F)}
 
 // ===== Авто-раскладка (как в MindMeister): включена по умолчанию =====
-const AL_GX=90,AL_GY=26,AL_GD=52;let ALT=null,ALR=0,alT=0;
+const AL_GX=104,AL_GY=32,AL_GD=60;let ALT=null,ALR=0,alT=0;
 const alOn=()=>!!P&&P.al!==0;
 const alIn=i=>Object.values(P.items).some(f=>{if(!f.fr||f===i)return 0;const z=zz(i),cx=i.x+z.w/2,cy=i.y+z.h/2;return cx>f.x&&cx<f.x+(f.w||360)&&cy>f.y&&cy<f.y+(f.hh||200)});
 // чистая функция: считает позиции всех деревьев; ov — «что если» (перенос), focus — какие деревья трогать
@@ -25,10 +25,10 @@ if(ov.par&&has.has(ov.par)){const o=par[ov.id];if(o!==undefined)kids[o]=kids[o].
 const dirOf=r=>{let L=0,R=0,B=0;(kids[r]||[]).forEach(c=>{const q=sd[c];if(q==='l')L++;else if(q==='b')B++;else if(q==='r')R++});return B&&B>=L+R?'down':L&&R?'both':L?'left':R?'right':P.type==='site'?'down':'right'};
 const key=(c,d)=>{if(ov&&c===ov.id&&ov.kx!=null)return d==='down'?ov.kx:ov.ky;const p=(ov&&ov.home&&ov.home[c])||[IT[c].x,IT[c].y],z=Z(c);return d==='down'?p[0]+z.w/2:p[1]+z.h/2};
 const srt=(l,d)=>l.slice().sort((a,b)=>key(a,d)-key(b,d)||ord[a]-ord[b]);
-const ext={},KK={},TC={},pos={},sid={};let mem;
+const ext={},rc={},KK={},TC={},pos={},sid={};let mem;
 const SD=d=>d==='down'?['b','t']:d==='left'?['l','r']:['r','l'];
-const m=(id,d)=>{const k=srt(kids[id]||[],d);KK[id]=k;let t=0;k.forEach(c=>t+=m(c,d)+AL_GY);t=Math.max(0,t-AL_GY);TC[id]=t;const z=Z(id);return ext[id]=Math.max(d==='down'?z.w:z.h,t)};
-const put=(id,d,e,b)=>{mem.push(id);const z=Z(id),dn=d==='down',cs=b+(ext[id]-(dn?z.w:z.h))/2;pos[id]=dn?[cs,e]:[d==='left'?e-z.w:e,cs];const ne=dn?e+z.h+AL_GD:d==='left'?e-z.w-AL_GX:e+z.w+AL_GX,s=SD(d);let c=b+(ext[id]-TC[id])/2;KK[id].forEach(k=>{sid[k]=s;put(k,d,ne,c);c+=ext[k]+AL_GY})};
+const m=(id,d)=>{const k=srt(kids[id]||[],d);KK[id]=k;let t=0;k.forEach(c=>t+=m(c,d)+AL_GY);t=Math.max(0,t-AL_GY);TC[id]=t;const z=Z(id),sz=d==='down'?z.w:z.h,E=Math.max(sz,t);if(k.length){const c0=(E-t)/2,lk=k[k.length-1],a=c0+rc[k[0]],l=c0+t-ext[lk]+rc[lk];rc[id]=Math.max(sz/2,Math.min(E-sz/2,(a+l)/2))}else rc[id]=E/2;return ext[id]=E};
+const put=(id,d,e,b)=>{mem.push(id);const z=Z(id),dn=d==='down',cs=b+rc[id]-(dn?z.w:z.h)/2;pos[id]=dn?[cs,e]:[d==='left'?e-z.w:e,cs];const ne=dn?e+z.h+AL_GD:d==='left'?e-z.w-AL_GX:e+z.w+AL_GX,s=SD(d);let c=b+(ext[id]-TC[id])/2;KK[id].forEach(k=>{sid[k]=s;put(k,d,ne,c);c+=ext[k]+AL_GY})};
 const trees=[];
 ids.forEach(r=>{if(par[r]!==undefined||!(kids[r]||[]).length)return;mem=[];const D=dirOf(r),z=Z(r),dn=D==='down',gr=D==='both'?[['right',kids[r].filter(c=>sd[c]!=='l')],['left',kids[r].filter(c=>sd[c]==='l')]]:[[D,kids[r]]];
 pos[r]=dn?[-z.w/2,0]:[0,-z.h/2];mem.push(r);

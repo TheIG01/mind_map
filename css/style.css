@@ -303,3 +303,21 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,v
 /* тонкая прокрутка */
 ::-webkit-scrollbar-thumb{transition:background .2s}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--mu) 60%,transparent)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== v35: исправление «вылезшего» оформления + полировка ===== */
+.c.cpop{animation:cpopin .5s var(--spring) both;animation-delay:var(--dl,0s)}
+@keyframes cpopin{from{opacity:0;transform:scale(.82) translateY(8px)}to{opacity:1;transform:none}}
+em.cl{display:none}
+.c .cbt{background:var(--bg);color:var(--tx);border:1px solid var(--bd2);box-shadow:var(--sh2);font:600 11.5px/20px Inter,system-ui,sans-serif;letter-spacing:.01em;transition:background .18s,color .18s,border-color .18s,transform .25s var(--spring),box-shadow .2s}
+.c .cbt:hover{background:var(--ac);color:#fff;border-color:var(--ac);transform:scale(1.14);box-shadow:0 6px 16px -4px color-mix(in srgb,var(--ac) 70%,transparent)}
+.c .cbt.on{background:color-mix(in srgb,var(--ac) 12%,var(--bg));color:var(--ac);border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.c .cbt.on:hover{background:var(--ac);color:#fff}
+.c .cmb{background:var(--ac);box-shadow:0 4px 10px -3px color-mix(in srgb,var(--ac) 70%,transparent);transition:transform .2s var(--spring)}
+.c .cmb:hover{transform:translateY(-1px) scale(1.06)}
+.c .tt{line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+.c .cd{line-height:1.5;overflow-wrap:anywhere}
+.c:not(.fr){backdrop-filter:none}
+.c.on .cbt{opacity:1}
+#sv2 path{stroke-linecap:round}
+.toast,#toast{border-radius:14px;box-shadow:var(--sh3)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
