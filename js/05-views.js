@@ -195,10 +195,46 @@ function prSvg(ed,bd){const sh=ed.sh||'c',w=Math.min(ed.w||1.6,4.5),r=bd&&bd.sh=
  return `<svg viewBox="0 0 80 40" aria-hidden="true">${box(4,23)}${box(60,5)}<path d="${d}" fill="none" stroke="var(--ac)" stroke-width="${w}" stroke-linecap="round"${da}/><g fill="var(--ac)">${hd}</g></svg>`}
 function prTiles(cur,arr){const L=arr?ARP:PRESETS;return Object.entries(L).map(([k,v])=>`<button class="pt${cur===k?' on':''}" data-${arr?'pa':'pr'}="${k}" title="${v.n}">${prSvg(v.ed,v.bd)}<span>${v.n}</span></button>`).join('')}
 function presetsUI(){return `<p class="mu" style="margin:0 0 4px">Тема меняет сразу всё: стрелки, форму и вид блоков. Любой блок или стрелку можно потом донастроить отдельно.</p><label>Тема проекта</label><div class="prg">${prTiles(P.pr)}</div><label>Только стрелки</label><div class="prg">${prTiles(P.pa,1)}</div>`}
+const NPDESC={classic:'Плавные стрелки, мягкие блоки',mind:'Толстые ветки, блоки-пилюли',mm:'Цветные ветки без рамок',mindmgr:'Строгие блоки с градиентом',scheme:'Угловые стрелки-указатели',org:'Иерархия с прямыми углами',flow:'Пунктир с анимацией потока',color:'Яркие скруглённые блоки',minimal:'Тонкие прямые линии'};
+const NPCSS=`.box:has(.npx){width:min(700px,94vw)}
+.npx h3{margin:0;font-size:20px}
+.npx-sub{margin:4px 0 18px;color:var(--mu);font-size:13px;line-height:1.4}
+.npx label{margin:0 0 6px;font-weight:600;color:var(--tx);font-size:13px}
+.npx #npn{height:44px;font-size:15px;padding:0 14px}
+.npx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:2px}
+.npx-c{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:8px 8px 11px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);cursor:pointer;text-align:left;min-width:0;transition:transform .15s,border-color .15s,box-shadow .2s}
+.npx-c .pv{display:block;margin-bottom:6px;border-radius:9px;background:color-mix(in srgb,var(--mu) 8%,var(--bg));color:var(--mu);overflow:hidden}
+.npx-c .pv svg{display:block;width:100%;height:auto;max-height:none}
+.npx-c b{font-size:13.5px;font-weight:600;padding:0 4px}
+.npx-c small{color:var(--mu);font-size:11.5px;line-height:1.3;padding:0 4px}
+.npx-c:hover{border-color:var(--bd2);transform:translateY(-2px);box-shadow:0 8px 20px #0000001a}
+.npx-c.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.npx-c.on .pv{background:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+.npx-ok{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .15s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+.npx-c.on .npx-ok{opacity:1;transform:none}
+.npx-c:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.npx-ft{position:sticky;bottom:-24px;display:flex;gap:10px;margin:16px -24px -24px;padding:16px 24px 24px;background:linear-gradient(to bottom,transparent,var(--bg) 24%)}
+.npx-ft .b{flex:1;height:46px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:12px}
+.npx-ft .b.p{flex:1.5}
+@media(max-width:560px){.npx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.npx h3{font-size:18px}}`;
+function npPrev(v){const ed=v.ed||{},bd=v.bd||{},sh=ed.sh||'c',w=Math.max(1.3,Math.min((ed.w||1.6)*.9,4)),cr=Math.min(ed.cr||0,12),he=ed.he||'a',
+ da=ed.ds==='d'?' stroke-dasharray="4 3"':ed.ds==='o'?' stroke-dasharray="1 4"':'',cols=v.bc?['#2563eb','#f59e0b']:['var(--ac)','var(--ac)'],
+ bh=bd.sh==='p'?16:14,r=bd.sh==='p'?8:bd.sh==='n'?0:bd.rd!=null?Math.min(bd.rd/2.5,7):3,fl=v.bs==='fill',bw=Math.min(bd.bw||1,2.5),ys=[16,56],
+ bar=(x,y,c,o)=>`<rect x="${x}" y="${y-1.2}" width="18" height="2.4" rx="1.2" fill="${c}" opacity="${o}"/>`;
+ return `<svg viewBox="0 0 120 72" aria-hidden="true">`+ys.map((y,i)=>{const c=cols[i],up=y<36,
+  d=sh==='s'?`M36 36L82 ${y}`:sh==='o'?`M36 36H${60-cr}Q60 36 60 ${up?36-cr:36+cr}V${up?y+cr:y-cr}Q60 ${y} ${60+cr} ${y}H82`:`M36 36C62 36 56 ${y} 82 ${y}`,
+  hd=he==='o'?`<circle cx="80.5" cy="${y}" r="2.6" fill="${c}"/>`:he==='t'?`<path d="M83 ${y}l-7-4v8z" fill="${c}"/>`:he==='a'?`<path d="M75.5 ${y-3.6}L82 ${y}l-6.5 3.6" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+  return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${da}/>${hd}`}).join('')
+ +`<rect x="6" y="28" width="30" height="16" rx="${Math.max(r,3)}" fill="color-mix(in srgb,var(--ac) 14%,var(--sf))" stroke="var(--ac)" stroke-width="1.2"/>`+bar(12,36,'var(--ac)',.8)
+ +ys.map((y,i)=>{const c=cols[i];return (bd.sh==='n'?'':`<rect x="84" y="${y-bh/2}" width="30" height="${bh}" rx="${r}" fill="${fl?c:bd.gr?'color-mix(in srgb,'+c+' 12%,var(--sf))':'var(--sf)'}" stroke="${fl?c:'currentColor'}" stroke-opacity="${fl?1:.5}" stroke-width="${bw}"/>`)+bar(90,y,fl?'#fff':'currentColor',fl?.95:.45)}).join('')+`</svg>`}
 function newProjDlg(ty,sub){const def={mkt:'Маркетинговая схема',map:'Новая карта',site:'Новый сайт'}[ty]||'Новый проект';let sel=PRESETS[S.pr]?S.pr:(ty==='map'?'mind':'classic');
- dlg(`<h3>Новый проект</h3><input id="npn" value="${esc(def)}" maxlength="80" aria-label="Название"><label>Оформление</label><div class="prg" id="npg">${prTiles(sel)}</div><div class="row"><button class="b" id="npc">Отмена</button><button class="b p" id="npo">Создать</button></div>`);
+ if(!document.getElementById('npx-css')){const st=document.createElement('style');st.id='npx-css';st.textContent=NPCSS;document.head.appendChild(st)}
+ const tiles=()=>Object.entries(PRESETS).map(([k,v])=>`<button type="button" class="npx-c${sel===k?' on':''}" role="radio" aria-checked="${sel===k}" tabindex="${sel===k?0:-1}" data-pr="${k}"><span class="pv">${npPrev(v)}</span><b>${v.n}</b><small>${NPDESC[k]||''}</small><i class="npx-ok"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.4 2.4L9.5 3.5"/></svg></i></button>`).join('');
+ dlg(`<div class="npx"><h3>Новый проект</h3><p class="npx-sub">Выберите оформление. Его можно изменить позже в настройках проекта.</p><label for="npn">Название</label><input id="npn" value="${esc(def)}" maxlength="80" autocomplete="off"><label style="margin-top:20px">Оформление</label><div class="npx-grid" id="npg" role="radiogroup" aria-label="Оформление">${tiles()}</div><div class="npx-ft"><button class="b" id="npc">Отмена</button><button class="b p" id="npo">Создать</button></div></div>`);
  const go=()=>{const n=($('#npn').value.trim()||def).slice(0,80),p=mkProject(ty,sub,n);S.projects.push(p);S.pr=sel;cls();openProj(p.id);applyPreset(sel);U=[];R=[];save()};
- $('#npg').onclick=e=>{const t=e.target.closest('[data-pr]');if(!t)return;sel=t.dataset.pr;document.querySelectorAll('#npg .pt').forEach(x=>x.classList.toggle('on',x===t))};
+ const pick=t=>{sel=t.dataset.pr;document.querySelectorAll('#npg .npx-c').forEach(x=>{const o=x===t;x.classList.toggle('on',o);x.setAttribute('aria-checked',o);x.tabIndex=o?0:-1})};
+ $('#npg').onclick=e=>{const t=e.target.closest('[data-pr]');if(t)pick(t)};
+ $('#npg').onkeydown=e=>{const A=[...document.querySelectorAll('#npg .npx-c')],i=A.indexOf(document.activeElement),m={ArrowRight:1,ArrowDown:3,ArrowLeft:-1,ArrowUp:-3}[e.key];if(i<0||!m)return;e.preventDefault();const t=A[Math.max(0,Math.min(A.length-1,i+m))];pick(t);t.focus()};
  $('#npc').onclick=cls;$('#npo').onclick=go;$('#npn').onkeydown=e=>{if(e.key==='Enter')go()};$('#npn').select()}
 let STAB='pr',SSC='all';const BKEYS=['fs','b','rd','bw','gr','w'],STYK=['fl','sk','tc','sh','rd','bw','fs','b','gr','w'];
 function stylesDlg(){const sg=(ns,k,arr,cur)=>`<div class="sg">${arr.map(([v,t])=>`<button class="b${String(cur)===String(v)?' on':''}" data-sk="${k}" data-sv="${v}" data-ns="${ns}">${t}</button>`).join('')}</div>`,sw2=(ns,k,list,cur)=>`<div class="sg">${list.map(c=>`<i class="sw${c?'':' n'}${(cur||'')===c?' on':''}" data-sk="${k}" data-sv="${c}" data-ns="${ns}" style="background:${c}"></i>`).join('')}</div>`;
