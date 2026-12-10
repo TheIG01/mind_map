@@ -45,8 +45,8 @@ return{pos:out,sid:so,par}}
 function alGo(pl,skip,dur){
 P.edges.forEach(e=>{const q=pl.sid[e.b];if(q&&pl.par[e.b]===e.a&&!(skip&&skip.has(e.b))&&(e.sa!==q[0]||e.sb!==q[1])){e.sa=q[0];e.sb=q[1]}});
 const from={},to={};Object.keys(pl.pos).forEach(id=>{const i=P.items[id];if(!i||(skip&&skip.has(id)))return;const t=pl.pos[id];if(Math.abs(i.x-t[0])<.5&&Math.abs(i.y-t[1])<.5){i.x=t[0];i.y=t[1];return}from[id]=[i.x,i.y];to[id]=t});
-ALT={from,to,t0:performance.now(),dur:Math.max(dur||0,640),el:{}};if(!ALR)ALR=requestAnimationFrame(alStep)}
-function alStep(){ALR=0;const A=ALT;if(!A)return;const k0=Math.min(1,(performance.now()-A.t0)/A.dur),k=k0<.5?4*k0*k0*k0:1-Math.pow(-2*k0+2,3)/2;
+ALT={from,to,t0:performance.now(),dur:Math.max(dur||0,480),el:{}};if(!ALR)ALR=requestAnimationFrame(alStep)}
+function alStep(){ALR=0;const A=ALT;if(!A)return;const k0=Math.min(1,(performance.now()-A.t0)/A.dur),k=1-Math.pow(1-k0,4);
 for(const id in A.to){const i=P.items[id];if(!i)continue;const f=A.from[id],t=A.to[id];i.x=k0>=1?t[0]:f[0]+(t[0]-f[0])*k;i.y=k0>=1?t[1]:f[1]+(t[1]-f[1])*k;let e=A.el[id];if(!e||!e.isConnected)e=A.el[id]=document.querySelector(`.c[data-id="${id}"]`);if(e){e.style.left=i.x+'px';e.style.top=i.y+'px'}}
 edges();tbPos();if(k0<1)ALR=requestAnimationFrame(alStep);else{ALT=null;save();miniQ()}}
 function alRun(ov,dur,focus){if(!alOn())return;alGo(alPlan(ov,focus),null,dur)}

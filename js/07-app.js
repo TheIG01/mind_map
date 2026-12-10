@@ -59,7 +59,7 @@ function reportHTML(o){const L=Object.values(P.items).filter(i=>!i.fr),tds=new D
 @media(pointer:coarse){.h{width:14px;height:14px}.pt{padding:10px 4px 8px}}
 @media(max-width:700px) and (orientation:portrait){.prg{grid-template-columns:repeat(3,1fr)}.box{max-height:92dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 #toast,.toast{max-width:calc(100vw - 24px)}
-.c.drg{box-shadow:0 18px 40px #0000002e,0 0 0 1.5px var(--ac)!important;transform:scale(1.025);z-index:6;cursor:grabbing;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s!important}
+.c.drg{box-shadow:0 18px 40px #0000002e,0 0 0 1.5px var(--ac)!important;transform:scale(1.025);z-index:6;cursor:grabbing;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .25s!important;will-change:left,top}
 #gd rect,#gd path{animation:gh .8s linear infinite}@keyframes gh{to{stroke-dashoffset:-20}}
 @media(prefers-reduced-motion:reduce){.c,.c *{transition-duration:.01ms!important}#gd *{animation:none!important}}
 </style></head><body><div class="w"><div class="hd"><small>Отчёт о ходе работ</small><h1>${esc(P.name)}</h1><p>${o.client?'Для: '+esc(o.client)+' · ':''}${D(tds)}${o.org?' · '+esc(o.org):''}</p></div>
