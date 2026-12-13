@@ -330,3 +330,44 @@ em.cl{display:none}
 .c .tg{margin-top:8px}.c .tg:empty{margin:0}
 .c.sx{padding:max(26%,18px) max(22%,16px)}
 .c .ac{left:0}
+
+/* ===== v38: дизайн в стиле MindMeister, акцент на частых действиях ===== */
+:root{--font:'Open Sans',Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ac:#2f6df6;--bd:#e6e8ec;--bd2:#d9dce2;--tx:#1f2430;--mu:#6b7280;--sf:#f6f7f9;--sh1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06);--sh2:0 8px 24px -8px rgba(16,24,40,.22)}
+body,button,input,select,textarea,#cards,#print{font-family:var(--font)}
+body{font-size:14px;letter-spacing:-.003em;font-feature-settings:"cv11","ss01"}
+/* блоки карты */
+.c{contain:layout style;padding:10px 16px;border:1px solid var(--bd2);border-radius:12px;box-shadow:var(--sh1);line-height:1.35}
+.c .tt{font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.c .cd{font-weight:400;opacity:.62;font-size:.88em;margin-top:4px;line-height:1.4}
+.c:hover{box-shadow:var(--sh2);border-color:#c5cad3}
+.c.on{box-shadow:0 0 0 2px var(--ac),var(--sh2)}
+.tg em{font-weight:600;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--sf);border-color:transparent}
+.c .cbt{font-family:var(--font);font-weight:600}
+#sv2 path,#gd path{stroke-linecap:round;stroke-linejoin:round}
+/* верхняя панель: оставляем главное, остальное в меню ⋯ */
+.pill #hlp,.pill #hi2,.pill #play{display:none}
+.pill{height:calc(52px + env(safe-area-inset-top));gap:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom-color:transparent;box-shadow:0 1px 0 var(--bd)}
+#pan{top:calc(52px + env(safe-area-inset-top))}
+.pill .b{border-color:transparent;background:transparent;box-shadow:none;color:var(--mu);font-weight:600}
+.pill .b:hover{background:var(--sf);color:var(--tx)}
+.pill #uu,.pill #rr{color:var(--tx);font-size:16px}
+.pill #pp{color:var(--tx)}
+.pill #ex{background:var(--ac);color:#fff;border-radius:10px;padding:0 16px}
+.pill #ex:hover{background:var(--ac);filter:brightness(1.08)}
+#pn{font-weight:700;font-size:15px}
+/* нижняя панель: частое — крупно и цветом, редкое — тише */
+#bar{padding:6px;gap:2px;border-radius:16px}
+#bar .b{height:38px;border-radius:10px;font-weight:600;color:var(--mu)}
+#bar .b:hover{color:var(--tx)}
+#bar #bc{background:var(--ac);color:#fff;padding:0 18px;box-shadow:0 4px 12px -4px #2f6df680}
+#bar #bc:hover{background:var(--ac);filter:brightness(1.08);color:#fff}
+#bar #ba{color:var(--tx)}
+#bar #bu,#bar #bm,#bar #bal,#bar #bv,#bar #bpal{font-weight:500}
+#bar #bx{color:#dc2626;opacity:.75}#bar #bx:hover{opacity:1;background:#fef2f2;color:#dc2626}
+#bar .vl{opacity:.6}
+#zf{color:var(--tx)}
+/* главная и окна */
+.logo{letter-spacing:-.02em}
+.top .b,.b{font-weight:600}.b.p{background:var(--ac);border-color:var(--ac)}
+.pc b,.tl b,.box h3,.card h2{font-weight:700}
+@media(prefers-reduced-motion:reduce){.c,.c.nw{animation:none;transition:none}}

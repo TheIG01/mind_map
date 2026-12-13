@@ -25,7 +25,7 @@ const te=new TextEncoder();
 async function derive(pin,salt){const m=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function encr(o){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(o)))}}
 async function load(){const d=await rd('data');if(!d)throw 0;S=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.p.iv},key,d.p.ct)))}
-function save(){if(P){P.ts=Date.now();snap()}$('#st').textContent='Сохранение…';clearTimeout(tm);tm=setTimeout(async()=>{try{await wr('data',{ts:Date.now(),p:await encr(S)});$('#st').textContent=mode==='mem'?'⚠ только в памяти':'Сохранено'}catch(e){$('#st').textContent='Ошибка'}},300)}
+function save(){if(P){P.ts=Date.now();snap()}$('#st').textContent='Сохранение…';clearTimeout(tm);tm=setTimeout(()=>{const run=async()=>{try{await wr('data',{ts:Date.now(),p:await encr(S)});$('#st').textContent=mode==='mem'?'⚠ только в памяти':'Сохранено'}catch(e){$('#st').textContent='Ошибка'}};window.requestIdleCallback?requestIdleCallback(run,{timeout:2000}):run()},700)}
 // ===== Интерфейс: окна и подсказки =====
 function dlg(h){$('#dlg').innerHTML=`<div class="box">${h}</div>`;$('#dlg').classList.add('on')}const cls=()=>$('#dlg').classList.remove('on');
 $('#dlg').onclick=e=>{if(e.target.id==='dlg')cls()};
