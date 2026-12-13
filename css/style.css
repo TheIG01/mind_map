@@ -371,3 +371,19 @@ body{font-size:14px;letter-spacing:-.003em;font-feature-settings:"cv11","ss01"}
 .top .b,.b{font-weight:600}.b.p{background:var(--ac);border-color:var(--ac)}
 .pc b,.tl b,.box h3,.card h2{font-weight:700}
 @media(prefers-reduced-motion:reduce){.c,.c.nw{animation:none;transition:none}}
+
+/* ===== v39: отступы и перенос длинного текста ===== */
+.c{padding:14px 20px;min-width:80px;overflow-wrap:anywhere;word-break:normal}
+.c .ct{gap:8px;align-items:flex-start}
+.c .tt,.c .cd{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4}
+.c .cd{margin-top:6px}
+.c .tg{margin-top:8px}
+.c.sx{padding:max(30%,26px) max(26%,24px);min-height:110px}
+.c.fr{padding:10px 14px}
+.c[style*="border-radius:999px"],.c[style*="border-radius: 999px"]{padding:12px 26px}
+
+/* ===== v40: пилюля с многострочным текстом, кнопка «+ Блок» ===== */
+.c[style*="999px"]{border-radius:24px!important;padding:14px 24px!important}
+.c[style*="999px"] .tt{line-height:1.4}
+#bar #ba,#bar #ba.p{background:var(--sf)!important;color:var(--tx)!important;border-color:transparent!important;box-shadow:none!important;filter:none!important}
+#bar #ba:hover{background:#eceef2!important}
