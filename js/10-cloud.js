@@ -1,6 +1,6 @@
 // ===== Облачная синхронизация (Supabase). Данные шифруются на устройстве паролем аккаунта =====
 // Впишите значения из Supabase: Project Settings → API (Project URL и anon public key)
-const CLOUD_URL='',CLOUD_KEY='';
+const CLOUD_URL='https://wvtwtnofgfzwsqnmlles.supabase.co',CLOUD_KEY='sb_publishable_nMMzW8jvsoXZROmkr8mILg_z9lQrdO0';
 (()=>{
 const U=CLOUD_URL.replace(/\/+$/,''),ON=!!(U&&CLOUD_KEY);
 let ses=null,ck=null,salt=null,busy=0,dirty=0,mg=0,lastTs=0,pt,inited=0;
