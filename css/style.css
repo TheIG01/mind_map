@@ -321,3 +321,12 @@ em.cl{display:none}
 #sv2 path{stroke-linecap:round}
 .toast,#toast{border-radius:14px;box-shadow:var(--sh3)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+
+/* === Отступы и перенос текста в блоках === */
+.c:not(.fr):not(.sx){padding:14px 18px 14px 20px}
+.c .ct{gap:8px;align-items:flex-start;min-width:0;max-width:100%}
+.c .tt{line-height:1.4;text-wrap:wrap;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%;padding:1px 0}
+.c .cd{margin-top:6px;line-height:1.5;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+.c .tg{margin-top:8px}.c .tg:empty{margin:0}
+.c.sx{padding:max(26%,18px) max(22%,16px)}
+.c .ac{left:0}
