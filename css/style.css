@@ -330,3 +330,5 @@ em.cl{display:none}
 .c .tg{margin-top:8px}.c .tg:empty{margin:0}
 .c.sx{padding:max(26%,18px) max(22%,16px)}
 .c .ac{left:0}
+
+#sv2 path.bp{animation:none!important;transition:stroke .2s,stroke-width .2s}
