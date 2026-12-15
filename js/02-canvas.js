@@ -57,9 +57,18 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey||e.de
 $('#cards').onclick=e=>{const cl=e.target.closest('.cl');if(cl){const id=cl.closest('.c').dataset.id;hp();P.items[id].col=0;render();save();return}const a=e.target.closest('.lk');if(!a)return;if(a.dataset.u)window.open(/^https?:/.test(a.dataset.u)?a.dataset.u:'https://'+a.dataset.u,'_blank','noopener');else if(S.projects.some(p=>p.id===a.dataset.to))openProj(a.dataset.to)};
 // ===== Правка на месте =====
 function reveal(id){if(innerWidth>700&&innerHeight>520)return;const i=P.items[id],y=view.y+i.y*view.k;if(y>innerHeight*.4||y<60){view.y-=y-innerHeight*.25;apply()}}
+// плавный ввод: раскладка следует за текстом в реальном времени, холст сам подъезжает к курсору
+let TY={id:null,t:0,q:0,raf:0,end:0};
+function typing(id){TY.id=id;TY.end=performance.now()+700;const now=performance.now();if(now-TY.t>70){TY.t=now;clearTimeout(TY.q);alRun(null,260,[id])}else{clearTimeout(TY.q);TY.q=setTimeout(()=>{TY.t=performance.now();alRun(null,260,[id])},70)}
+const tb=$('#tb'),tp=$('#tp');tb.hidden=true;tp.hidden=true;if(!TY.raf)TY.raf=requestAnimationFrame(tyStep)}
+function tyStep(){TY.raf=0;const ae=document.activeElement;if(!ae||!ae.isContentEditable)return;const c=ae.closest('.c');if(c){const z=SZ[TY.id];if(z){z.h=c.offsetHeight;z.w=c.offsetWidth}
+let r=null;const g=getSelection();if(g.rangeCount){const q=g.getRangeAt(0).getClientRects();if(q.length)r=q[q.length-1]}if(!r||!r.height)r=c.getBoundingClientRect();
+const top=70,bot=innerHeight-(innerWidth>700?120:150);let d=0;if(r.bottom>bot)d=bot-r.bottom;else if(r.top<top&&r.bottom<bot)d=Math.min(top-r.top,bot-r.bottom);
+if(Math.abs(d)>.5){view.y+=Math.abs(d)<1.5?d:d*.2;apply()}}
+if(performance.now()<TY.end||Math.abs(ALT?1:0))TY.raf=requestAnimationFrame(tyStep)}
 function inline(id,w){const el=document.querySelector(`.c[data-id="${id}"] ${w==='d'?'.cd':'.tt'}`),i=P.items[id];if(!el||!i)return;const old=w==='d'?i.d:i.t;let fin=0;el.contentEditable='true';el.focus();const r=document.createRange();r.selectNodeContents(el);const g=getSelection();g.removeAllRanges();g.addRange(r);reveal(id);
 const done=ok=>{if(fin)return;fin=1;el.contentEditable='false';const v=el.innerText.replace(/\n+$/,'').trim();if(ok&&v!==old&&(w==='d'||v)){hp();w==='d'?i.d=v:i.t=v;save()}render();if(ok&&alOn())alRun(null,300,[id])};
-el.oninput=()=>{if(!alOn())return;const c=el.closest('.c');if(c){SZ[id]={w:c.offsetWidth,h:c.offsetHeight};clearTimeout(alT);alT=setTimeout(()=>alRun(null,220,[id]),150)}};el.onblur=()=>done(1);el.onkeydown=ev=>{const en=ev.key==='Enter';if(en&&(w==='t'?!ev.shiftKey:ev.ctrlKey||ev.metaKey)){ev.preventDefault();done(1)}else if(ev.key==='Escape'){ev.preventDefault();done(0)}else if(ev.key==='Tab'&&w==='t'){ev.preventDefault();done(1);child()}}}
+el.oninput=()=>{typing(id)};el.onblur=()=>done(1);el.onkeydown=ev=>{const en=ev.key==='Enter';if(en&&(w==='t'?!ev.shiftKey:ev.ctrlKey||ev.metaKey)){ev.preventDefault();done(1)}else if(ev.key==='Escape'){ev.preventDefault();done(0)}else if(ev.key==='Tab'&&w==='t'){ev.preventDefault();done(1);child()}}}
 function createAt(w){hp();const i=newItem(P.type==='site'?'block':'idea',Math.round((w.x-115)/10)*10,Math.round((w.y-20)/10)*10);P.items[i.id]=i;fresh=i.id;SS.clear();SS.add(i.id);render();save();inline(i.id,'t')}
 // ===== Действия =====
 const ctr=()=>({x:Math.round(((innerWidth/2-view.x)/view.k-115)/10)*10,y:Math.round(((innerHeight/2-view.y)/view.k-30)/10)*10});
