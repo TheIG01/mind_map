@@ -1,6 +1,6 @@
 // ===== Горячие клавиши и буфер обмена =====
-const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable,live=()=>!$('#ed').hidden&&!$('#dlg').classList.contains('on')&&$('#tr').hidden;
-addEventListener('keydown',e=>{if(!live()||typing(e))return;const c=e.ctrlKey||e.metaKey,k=e.code;
+const isTyp=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable,live=()=>!$('#ed').hidden&&!$('#dlg').classList.contains('on')&&$('#tr').hidden;
+addEventListener('keydown',e=>{if(!live()||isTyp(e))return;const c=e.ctrlKey||e.metaKey,k=e.code;
 if(PRS){if(['ArrowRight','ArrowDown','Space'].includes(k)){e.preventDefault();step(1)}else if(['ArrowLeft','ArrowUp'].includes(k)){e.preventDefault();step(-1)}else if(k==='Escape')endPrs();return}
 if(e.shiftKey&&e.altKey){const m={KeyL:'l',KeyR:'r',KeyT:'t',KeyB:'b',KeyC:'ch',KeyM:'cv',KeyH:'dh',KeyV:'dv'}[k];if(m){e.preventDefault();return arrange(m)}}
 if(e.altKey&&!e.shiftKey&&!c&&/^Digit[1-9]$/.test(k)){e.preventDefault();const kk=KS[P.type][+k.slice(5)-1];if(kk)addKind(kk);return}
@@ -9,9 +9,9 @@ if(e.shiftKey&&k==='KeyA'){e.preventDefault();return autoGroup()}
 if(k==='Tab'){e.preventDefault();child()}else if(k==='F2'&&SS.size){e.preventDefault();inline([...SS][0],'t')}else if(k==='Enter'&&SS.size){e.preventDefault();sibling()}else if(k==='Delete'||k==='Backspace')del();else if(k==='Space'){e.preventDefault();colTog()}
 else if(k.startsWith('Arrow')&&SS.size){e.preventDefault();hp();const d=e.shiftKey?10:1,[dx,dy]={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[k];sels().forEach(i=>{i.x+=dx;i.y+=dy});render();save()}
 else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.83);else if(e.key==='0')fit();else if(k==='Escape'){select([]);closePanel()}});
-document.addEventListener('copy',e=>{if(!live()||typing(e)||!SS.size)return;copyB();e.clipboardData.setData('text/plain',CB.items.map(i=>i.t).join('\n'));e.clipboardData.setData('application/x-igmind',JSON.stringify(CB));e.preventDefault();toast('Скопировано блоков: '+CB.items.length+(CB.items.length>SS.size?' (с ветками)':''))});
-document.addEventListener('cut',e=>{if(!live()||typing(e)||!SS.size)return;copyB();e.clipboardData.setData('text/plain',sels().map(i=>i.t).join('\n'));e.clipboardData.setData('application/x-igmind',JSON.stringify(CB));e.preventDefault();del()});
-document.addEventListener('paste',e=>{if(!live()||typing(e))return;const d=e.clipboardData,j=d.getData('application/x-igmind'),t=d.getData('text/plain');e.preventDefault();if(j){try{CB=JSON.parse(j)}catch(x){}pasteB()}else if(CB&&!t.trim())pasteB();else if(t.trim())quickTree(t,P.type==='site'?'down':'right');else toast('Буфер обмена пуст')});
+document.addEventListener('copy',e=>{if(!live()||isTyp(e)||!SS.size)return;copyB();e.clipboardData.setData('text/plain',CB.items.map(i=>i.t).join('\n'));e.clipboardData.setData('application/x-igmind',JSON.stringify(CB));e.preventDefault();toast('Скопировано блоков: '+CB.items.length+(CB.items.length>SS.size?' (с ветками)':''))});
+document.addEventListener('cut',e=>{if(!live()||isTyp(e)||!SS.size)return;copyB();e.clipboardData.setData('text/plain',sels().map(i=>i.t).join('\n'));e.clipboardData.setData('application/x-igmind',JSON.stringify(CB));e.preventDefault();del()});
+document.addEventListener('paste',e=>{if(!live()||isTyp(e))return;const d=e.clipboardData,j=d.getData('application/x-igmind'),t=d.getData('text/plain');e.preventDefault();if(j){try{CB=JSON.parse(j)}catch(x){}pasteB()}else if(CB&&!t.trim())pasteB();else if(t.trim())quickTree(t,P.type==='site'?'down':'right');else toast('Буфер обмена пуст')});
 $('#start').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;if(b.dataset.tp==='__all')return tplDlg();const v=TPL[b.dataset.tp],p=bld(v[1],v[2],v[0],v[3]);S.projects.push(p);save();openProj(p.id)};
 // ===== Вход =====
 function start(){setTimeout(()=>window.cloudInit&&cloudInit(),800);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$('#lock').hidden=true;home();homeIn();if(!S.bk){S.bk=Date.now();save()}else if(Date.now()-S.bk>6048e5)toast('Бэкап не делали больше недели','Скачать',()=>$('#hb').click());if(!S.tour)setTimeout(()=>tour(TOURH,()=>{S.tour=1;save()}),700)}

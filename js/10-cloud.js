@@ -10,7 +10,7 @@ async function api(path,o={},auth=true){
  const h={apikey:CLOUD_KEY,'Content-Type':'application/json',...(o.h||{})};
  if(auth){if(Date.now()>ses.exp-60000){const j=await api('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:ses.rt}},false);await setSes(j)}h.Authorization='Bearer '+ses.at}
  const r=await fetch(U+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
- if(!r.ok)throw new Error((j&&(j.msg||j.error_description||j.message))||'Ошибка '+r.status);return j}
+ if(!r.ok){const m=String((j&&(j.msg||j.error_description||j.message))||'Ошибка '+r.status),M={'Invalid login credentials':'Неверный e-mail или пароль (или аккаунт ещё не создан)','Email not confirmed':'E-mail не подтверждён: откройте письмо от Supabase и перейдите по ссылке','User already registered':'Аккаунт уже есть: нажмите «Войти»'};throw new Error(M[m]||(/vaults|relation|schema cache/i.test(m)?'В Supabase нет таблицы vaults: выполните supabase-setup.sql (SQL Editor)':m))}return j}
 async function setSes(j){ses={uid:j.user.id,email:j.user.email,at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};try{await io('put','cloud',ses)}catch(e){}}
 const getRow=async()=>(await api('/rest/v1/vaults?select=salt,iv,ct,ts&user_id=eq.'+ses.uid))[0];
 const dec=async r=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(r.iv)},ck,u8(r.ct))));
@@ -45,7 +45,7 @@ async function sync(full){
 const s0=save;save=function(){const r=s0.apply(this,arguments);if(!mg&&ses){dirty=1;clearTimeout(pt);pt=setTimeout(()=>sync(),2500)}return r};
 async function connect(email,pw,create){
  const j=await api(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',b:{email,password:pw}},false);
- if(!j.access_token)throw new Error('Подтвердите e-mail по письму (или отключите Confirm email в Supabase) и войдите снова');
+ if(!j.access_token)throw new Error(create?'Если аккаунт новый, подтвердите e-mail по письму и нажмите «Войти». Если уже есть, просто нажмите «Войти»':'Не удалось войти');
  await setSes(j);const row=await getRow();salt=row?u8(row.salt):crypto.getRandomValues(new Uint8Array(16));ck=await derive(pw,salt);
  if(row){try{await dec(row)}catch(e){ses=ck=null;throw new Error('Не удалось расшифровать облако: нужен тот же пароль, что при создании аккаунта')}}
  await io('put','cloudk',{ck,salt});dirty=1}
@@ -59,6 +59,6 @@ window.cloudDlg=()=>{
  else{dlg('<h3>☁ Облачная синхронизация</h3><p class="meta">На всех устройствах войдите с одним e-mail и паролем: карты будут появляться везде сами. Данные шифруются паролем на устройстве. Пароль не восстановить: без него облачные данные не открыть.</p><input id="ce" type="email" placeholder="E-mail" autocomplete="username"><input id="cp" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password"><div id="cst" class="meta"></div><div class="row"><button class="b p" id="cin">Войти</button><button class="b" id="cup">Создать аккаунт</button><button class="b" id="ccl">Закрыть</button></div>');
   $('#ccl').onclick=cls;
   const go=async c=>{const e=$('#ce').value.trim(),p=$('#cp').value;if(!e||p.length<6)return st('Введите e-mail и пароль от 6 символов');$('#cin').disabled=$('#cup').disabled=true;st('Подключаюсь…');
-   try{await connect(e,p,c);listen();await sync(true);cls();toast('Облако подключено')}catch(x){st(x.message||'Ошибка');$('#cin').disabled=$('#cup').disabled=false}};
+   try{await connect(e,p,c);listen();await sync(true);cls();toast('Облако подключено')}catch(x){st((x&&x.message)||'Ошибка сети');$('#cin').disabled=$('#cup').disabled=false}};
   $('#cin').onclick=()=>go(0);$('#cup').onclick=()=>go(1)}};
 })();

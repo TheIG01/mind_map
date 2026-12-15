@@ -41,6 +41,6 @@ else if(d.ba==='rs'){['s','sh','c','w','ds','d','g','fz','op','b'].forEach(k=>de
 else if(d.ba==='del'){P.br=brs().filter(x=>x!==b);curB=null;cls();edges();save();return}
 else if(d.ba==='ok'){cls();edges();return}
 else return;up()}}
-addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.ctrlKey||e.metaKey||e.altKey||!live()||typing(e)||!SS.size)return;e.preventDefault();brAdd(e.shiftKey?'kids':'sel')});
+addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.ctrlKey||e.metaKey||e.altKey||!live()||isTyp(e)||!SS.size)return;e.preventDefault();brAdd(e.shiftKey?'kids':'sel')});
 $('#tb').addEventListener('click',e=>{if(e.target.closest('[data-t="br"]'))brAdd(e.shiftKey?'kids':'sel')});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')setTimeout(edges,0)});addEventListener('keydown',e=>{if(e.key==='Escape')setTimeout(edges,60)});
