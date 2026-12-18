@@ -332,3 +332,4 @@ em.cl{display:none}
 .c .ac{left:0}
 
 #sv2 path.bp{animation:none!important;transition:stroke .2s,stroke-width .2s}
+.c.pl:not(.sx){padding-left:26px;padding-right:26px}.c.drg{transition:none!important}

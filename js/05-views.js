@@ -157,9 +157,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')endTour()});
 // ===== Стили проекта: все стрелки и все блоки =====
 const eff=e=>({...P.ed,...e});
 function newItem(k,x,y,t,d){const i=newItem0(k,x,y,t,d);if(P&&P.bd&&k!=='frame'){const o={...P.bd};if(['decision','data','io','note'].includes(k)){delete o.sh;delete o.fl}Object.assign(i,o)}return i}
-function edges(){let h='';const ms=new Map(),add=(c,t)=>{if(t!=='n')ms.set('m'+t+c.slice(1),mk(c,t))};P.edges.forEach(e0=>{const a=P.items[e0.a],b=P.items[e0.b];if(!a||!b||HID.has(a.id)||HID.has(b.id))return;const e=eff(e0),r=eroute(e,a,b),on=e0.id===selE,c=on?'#2563eb':(e.c||curEdge);add(c,e.he||'a');add(c,e.hs||'n');
+let EC='';
+function edges(){let h='';const ms=new Map(),add=(c,t)=>{if(t!=='n')ms.set('m'+t+c.slice(1),mk(c,t))};TRK={};P.edges.forEach(e0=>{const a=P.items[e0.a],b=P.items[e0.b];if(!a||!b||HID.has(a.id)||HID.has(b.id))return;const e=eff(e0);if((e.sh||(e.ort?'o':'c'))!=='o')return;const A=auto(a,b),sa=e.sa||A[0],sb=e.sb||A[1];if(!'lrtb'.includes(sa)||!'lrtb'.includes(sb)||'lr'.includes(sa)!=='lr'.includes(sb))return;const p=pt(a,sa),q=pt(b,sb),hz='lr'.includes(sa),dr=sa==='r'||sa==='b'?1:-1,dd=(hz?q[0]-p[0]:q[1]-p[1])*dr;if(dd>24){const k=a.id+sa;TRK[k]=Math.min(TRK[k]||1e9,dd)}});P.edges.forEach(e0=>{const a=P.items[e0.a],b=P.items[e0.b];if(!a||!b||HID.has(a.id)||HID.has(b.id))return;const e=eff(e0),r=eroute(e,a,b),on=e0.id===selE,c=on?'#2563eb':(e.c||curEdge);add(c,e.he||'a');add(c,e.hs||'n');
 h+=`<path${e.an?' class="ef"':''} d="${r.d}" ${eattr(on?{...e,w:(e.w||1.6)+.8}:e,c,e.an)}/><path class="eh" data-e="${e0.id}" d="${r.d}" fill="none" stroke="transparent" stroke-width="18"/>`+(lbl(e)?`<text x="${LP(e,r)[0]}" y="${LP(e,r)[1]+4}" text-anchor="middle" font-size="${e.fz||12}" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;fill:var(--tx)">${esc(lbl(e))}</text>`:'')});
-$('#sv2').innerHTML='<defs>'+[...ms.values()].join('')+'</defs>'+h+(drag&&drag.t==='con'?'<path id="tmp" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>':'')}
+const out='<defs>'+[...ms.values()].join('')+'</defs>'+h+(drag&&drag.t==='con'?'<path id="tmp" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>':'');if(out!==EC||!$('#sv2').firstChild){EC=out;$('#sv2').innerHTML=out}}
 
 // ===== Темы оформления =====
 const PRESETS={

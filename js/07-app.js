@@ -1,6 +1,6 @@
 // ===== Горячие клавиши и буфер обмена =====
 const isTyp=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable,live=()=>!$('#ed').hidden&&!$('#dlg').classList.contains('on')&&$('#tr').hidden;
-addEventListener('keydown',e=>{if(!live()||isTyp(e))return;const c=e.ctrlKey||e.metaKey,k=e.code;
+addEventListener('keydown',e=>{if(!live()||isTyp(e))return;if(e.repeat&&(e.code==='Tab'||e.code==='Enter')){e.preventDefault();return}const c=e.ctrlKey||e.metaKey,k=e.code;
 if(PRS){if(['ArrowRight','ArrowDown','Space'].includes(k)){e.preventDefault();step(1)}else if(['ArrowLeft','ArrowUp'].includes(k)){e.preventDefault();step(-1)}else if(k==='Escape')endPrs();return}
 if(e.shiftKey&&e.altKey){const m={KeyL:'l',KeyR:'r',KeyT:'t',KeyB:'b',KeyC:'ch',KeyM:'cv',KeyH:'dh',KeyV:'dv'}[k];if(m){e.preventDefault();return arrange(m)}}
 if(e.altKey&&!e.shiftKey&&!c&&/^Digit[1-9]$/.test(k)){e.preventDefault();const kk=KS[P.type][+k.slice(5)-1];if(kk)addKind(kk);return}
